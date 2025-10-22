@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Protege tu información, protege tu identidad</title>
   <meta name="description" content="Mini campaña digital sobre ingeniería social: qué es, cómo detectarla y cómo prevenirla. Video educativo + guía interactiva + evaluación." />
+  <!-- App-like en móvil -->
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -19,33 +24,39 @@
       --accent: #10b981;  /* emerald-500 */
       --danger: #ef4444;  /* red-500 */
       --amber: #f59e0b;
+      --tap: 48px;        /* tamaño mínimo táctil */
     }
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#0b1227 60%);color:var(--text);}
     .container{max-width:1100px;margin:0 auto;padding:24px}
     header{position:sticky;top:0;background:rgba(15,23,42,.75);backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid #1f2937;z-index:10}
     header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
     .brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.3px}
     .brand .logo{width:36px;height:36px;border-radius:12px;background:radial-gradient(120% 120% at 30% 30%,var(--brand-2),var(--brand));display:grid;place-items:center;box-shadow:0 8px 24px rgba(6,182,212,.35)}
-    .btn{appearance:none;display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12);color:#0b1020;background:linear-gradient(180deg,#a5f3fc,#22d3ee);text-decoration:none;font-weight:700;box-shadow:0 10px 30px rgba(34,211,238,.25);transition:transform .12s ease, box-shadow .2s ease}
+    .btn{appearance:none;display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12);color:#0b1020;background:linear-gradient(180deg,#a5f3fc,#22d3ee);text-decoration:none;font-weight:700;box-shadow:0 10px 30px rgba(34,211,238,.25);transition:transform .12s ease, box-shadow .2s ease;min-height:var(--tap)}
     .btn:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(34,211,238,.33)}
     .btn.secondary{background:transparent;color:var(--text)}
     .hero{padding:56px 0 16px}
-    .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px}
-    .hero p{color:var(--muted);font-size:clamp(15px,2.2vw,18px);max-width:70ch}
+    .hero h1{font-size:clamp(24px,7vw,44px);line-height:1.1;margin:0 0 8px}
+    .hero p{color:var(--muted);font-size:clamp(14px,2.8vw,18px);max-width:70ch}
     .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:28px}
-    @media (max-width: 900px){.grid{grid-template-columns:1fr}}
+    @media (max-width: 900px){.grid{grid-template-columns:1fr;gap:18px}}
     .card{background:linear-gradient(180deg,rgba(17,24,39,.9),rgba(2,6,23,.7));border:1px solid rgba(148,163,184,.18);border-radius:16px;box-shadow:0 10px 40px rgba(2,6,23,.35);overflow:hidden;margin-top:28px}
-    .card h2{margin:0;padding:18px 20px;border-bottom:1px solid rgba(148,163,184,.12);font-size:20px;color:var(--brand-2)}
+    @media (max-width:520px){.card{border-radius:14px}}
+    .card h2{margin:0;padding:18px 20px;border-bottom:1px solid rgba(148,163,184,.12);font-size:clamp(18px,4.8vw,22px);color:var(--brand-2)}
     .card .content{padding:20px}
     .video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#0b1227;border-bottom:1px solid rgba(148,163,184,.12)}
-    .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    @media (max-width:380px){.video-wrap{aspect-ratio:16/10}}
+    .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;max-width:100%}
     .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+    @media (max-width:520px){.cta .btn, .cta button{width:100%;justify-content:center}}
     .badge{border:1px solid rgba(148,163,184,.2);padding:6px 10px;border-radius:999px;color:var(--muted);font-size:12px}
 
     /* ---------- Guía Interactiva 2.0 ---------- */
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
-    .tab{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.15);cursor:pointer;color:var(--text);background:#0b1227}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex:0 0 auto;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.15);cursor:pointer;color:var(--text);background:#0b1227}
     .tab.active{background:linear-gradient(180deg,#a5f3fc,#22d3ee);color:#0b1020;border:none;font-weight:800}
     .panel{display:none}
     .panel.active{display:block;animation:fade .2s ease}
@@ -61,6 +72,9 @@
     .back{transform:rotateY(180deg);background:#06203b}
     .face h4{margin:0;font-size:15px}
     .face small{color:var(--muted)}
+    @media (hover:none) and (pointer:coarse){ /* desactiva hover en táctil, lo maneja JS */
+      .flip:hover .flip-inner{transform:none}
+    }
 
     /* Acordeón */
     .accordion{border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
@@ -84,12 +98,14 @@
     .quiz-option.correct{background:rgba(16,185,129,.28)}
     .quiz-option.wrong{background:rgba(239,68,68,.28)}
     .note{color:var(--muted);font-size:13px}
-    button{background:var(--brand-2);border:none;border-radius:10px;padding:10px 14px;color:#0b1020;font-weight:700;cursor:pointer}
+    button{background:var(--brand-2);border:none;border-radius:10px;padding:10px 14px;color:#0b1020;font-weight:700;cursor:pointer;min-height:var(--tap)}
     button:hover{background:var(--brand)}
     textarea{width:100%;border-radius:10px;padding:10px;background:#1e293b;color:#e2e8f0;border:1px solid rgba(255,255,255,.2);margin-top:10px}
 
     footer{border-top:1px solid #1f2937;margin-top:36px}
     footer .wrap{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--muted);font-size:14px}
+    /* foco visual al llegar a #guia */
+    #guia:target{outline:2px solid var(--brand-2);outline-offset:6px}
   </style>
 </head>
 
@@ -100,8 +116,6 @@
         <div class="logo"><span>🔒</span></div>
         <div>Campaña · <span style="color:var(--brand-2)">Ingeniería Social</span></div>
       </div>
-      <!-- Botón opcional al formulario -->
-      <!-- <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe_jbv8FSgCEGfBH3_FX97nxJAiouG8NkUF_Kr0UGT4Zw90tw/viewform?usp=publish-editor" target="_blank" rel="noopener">Ir a la evaluación</a> -->
     </div>
   </header>
 
@@ -116,7 +130,13 @@
       <article class="card">
         <h2>🎬 Video educativo</h2>
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/PN0j35dbG-8?rel=0&modestbranding=1" allowfullscreen title="Ingeniería social - video educativo"></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/PN0j35dbG-8?rel=0&modestbranding=1"
+            title="Ingeniería social - video educativo"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            playsinline
+            loading="lazy"></iframe>
         </div>
         <div class="content">
           <div class="cta">
@@ -397,6 +417,15 @@
     // Sugerencia de la práctica
     document.getElementById('feedbackBtn').addEventListener('click', ()=>{
       document.getElementById('freeTip').style.display='block';
+    });
+
+    // Volteo por tap en móviles (flip-cards)
+    document.querySelectorAll('.flip').forEach(card => {
+      card.addEventListener('click', () => {
+        const inner = card.querySelector('.flip-inner');
+        const rotated = inner.style.transform === 'rotateY(180deg)';
+        inner.style.transform = rotated ? 'rotateY(0)' : 'rotateY(180deg)';
+      }, { passive: true });
     });
   </script>
 </body>
